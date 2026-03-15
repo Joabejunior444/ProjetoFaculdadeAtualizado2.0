@@ -1,0 +1,146 @@
+/* ========================================== */
+/* VARIÁVEIS E BASE (DARK MODE)               */
+/* ========================================== */
+:root {
+  --color-primary: #3b82f6; 
+  --color-accent: #60a5fa;  
+  --color-surface: #121212; 
+  --color-surface-elevated: #1e1e1e; 
+  --color-on-surface: #ffffff; 
+  --color-border: #333333; 
+}
+
+body { background-color: var(--color-surface); color: var(--color-on-surface); font-family: 'Lato', sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.text-center { text-align: center; }
+
+/* ========================================== */
+/* NAVEGAÇÃO DESKTOP                          */
+/* ========================================== */
+.navigation-container { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 24px 20px; 
+  max-width: 1200px; 
+  margin: 0 auto; 
+  width: 100%; 
+}
+
+.navigation-main-content { 
+  display: flex; 
+  align-items: center; 
+  gap: 48px; 
+}
+
+/* Ajuste fino na logo para ficar idêntica à original */
+.navigation-brand { 
+  color: var(--color-primary) !important; 
+  font-size: 1.8rem; 
+  font-weight: 900; 
+  text-decoration: none; 
+  letter-spacing: -0.5px; 
+}
+
+.navigation-links-list { 
+  display: flex; 
+  list-style: none; 
+  gap: 32px; 
+  margin: 0; 
+  padding: 0; 
+}
+
+.navigation-link { 
+  color: #e0e0e0; 
+  text-decoration: none; 
+  font-size: 0.95rem; 
+  font-weight: 500; 
+  transition: color 0.3s ease; 
+}
+
+.navigation-link:hover { color: var(--color-primary); }
+.navigation-wrapper a { text-decoration: none; }
+.navigation-actions { display: flex; align-items: center; gap: 16px; }
+
+/* O SEGREDO DO BOTÃO "ENTRAR" NO DARK MODE */
+.navigation-actions .btn-outline {
+  border: 1px solid #444 !important;
+  color: #fff !important;
+  background-color: transparent !important;
+}
+
+.navigation-actions .btn-outline:hover {
+  border-color: var(--color-primary) !important;
+}
+
+/* NAV MOBILE */
+.navigation-mobile-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background-color: var(--color-surface); color: var(--color-on-surface); z-index: 9999; display: flex; flex-direction: column; padding: 30px 20px; transform: translateY(-100%); opacity: 0; transition: transform 0.3s, opacity 0.3s; pointer-events: none; box-sizing: border-box; }
+.navigation-mobile-overlay.show-overlay { transform: translateY(0); opacity: 1; pointer-events: auto; }
+
+@media (min-width: 992px) { #navigation-mobile-toggle { display: none; } }
+@media (max-width: 991px) { .navigation-desktop-menu, .navigation-actions { display: none !important; } #navigation-mobile-toggle { display: block; cursor: pointer; background: none; border: none; } }
+
+/* NAV MOBILE */
+.navigation-mobile-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background-color: var(--color-surface); color: var(--color-on-surface); z-index: 9999; display: flex; flex-direction: column; padding: 30px 20px; transform: translateY(-100%); opacity: 0; transition: transform 0.3s, opacity 0.3s; pointer-events: none; box-sizing: border-box; }
+.navigation-mobile-overlay.show-overlay { transform: translateY(0); opacity: 1; pointer-events: auto; }
+
+@media (min-width: 992px) { #navigation-mobile-toggle { display: none; } }
+@media (max-width: 991px) { .navigation-desktop-menu, .navigation-actions { display: none !important; } #navigation-mobile-toggle { display: block; cursor: pointer; background: none; border: none; } }
+
+/* ========================================== */
+/* CABEÇALHO HERO                             */
+/* ========================================== */
+.services-hero { padding: 100px 0 60px; background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.1) 0%, transparent 60%); border-bottom: 1px solid var(--color-border); }
+.hero-title { font-size: 3.5rem; font-weight: 900; margin-bottom: 16px; }
+.hero-subtitle { font-size: 1.2rem; color: #aaaaaa; max-width: 600px; margin: 0 auto 40px; line-height: 1.6; }
+
+.search-bar { display: flex; align-items: center; max-width: 600px; margin: 0 auto; background: var(--color-surface-elevated); border: 1px solid var(--color-border); border-radius: 50px; padding: 8px 24px; transition: 0.3s; }
+.search-bar:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+.search-bar svg { color: #888; width: 24px; height: 24px;}
+.search-bar input { flex: 1; background: transparent; border: none; padding: 16px; color: var(--color-on-surface); font-size: 1rem; outline: none; }
+
+/* ========================================== */
+/* BOTÕES DE FILTRO                           */
+/* ========================================== */
+.services-section { padding: 60px 0; }
+.filter-btn-group { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 40px; }
+.filter-btn { background: transparent; border: 1px solid var(--color-border); color: var(--color-on-surface); padding: 10px 24px; border-radius: 30px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+.filter-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.filter-btn.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+/* ========================================== */
+/* GRADE DE CATEGORIAS                        */
+/* ========================================== */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+.service-card { background: var(--color-surface-elevated); border: 1px solid var(--color-border); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; transition: all 0.3s ease; text-decoration: none; color: inherit; }
+.service-card.hidden { display: none !important; }
+.service-card:hover { transform: translateY(-8px); border-color: var(--color-primary); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+
+.service-icon { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+.service-icon svg { width: 32px; height: 32px; }
+.service-card h3 { font-size: 1.4rem; margin-bottom: 12px; color: var(--color-on-surface); }
+.service-card p { color: #aaaaaa; font-size: 1rem; line-height: 1.5; margin-bottom: 24px; flex-grow: 1; }
+.service-link { color: var(--color-primary); font-weight: 700; font-size: 0.95rem; transition: 0.3s; }
+.service-card:hover .service-link { transform: translateX(5px); }
+
+/* ========================================== */
+/* GARANTIA DE QUALIDADE                      */
+/* ========================================== */
+.quality-guarantee { background: #0a0f1a; padding: 80px 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.quality-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; }
+.quality-item { background: rgba(255,255,255,0.03); padding: 40px 24px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); }
+.quality-icon { font-size: 3rem; margin-bottom: 16px; }
+.quality-item h3 { color: #fff; margin-bottom: 12px; font-size: 1.3rem;}
+.quality-item p { color: #94a3b8; font-size: 1rem; line-height: 1.5; }
+
+/* ========================================== */
+/* CTA E ANIMAÇÕES                            */
+/* ========================================== */
+.cta-banner { background-color: var(--color-surface-elevated); padding: 80px 20px; }
+.cta-banner h2 { font-size: 2.2rem; margin-bottom: 16px; color: #fff; }
+.cta-banner p { color: #aaa; font-size: 1.1rem; max-width: 600px; margin: 0 auto; line-height: 1.6;}
+
+.reveal-on-scroll { opacity: 0; transform: translateY(40px); transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.reveal-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) { .hero-title { font-size: 2.4rem; } .services-grid { grid-template-columns: 1fr; } }
